@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      .registerForm{
+        margin-left: 60rem;
+        margin-top: 10rem;
+         box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;;
+         width: 16rem;
+         height: 18rem;
+         border-radius: 1rem;
+      }
+      .password{
+        margin-top: 1rem;
+        height: 2rem ;
+        border-radius: 0.2rem;
+        width: 15rem;
+      }
+      .go{
+         width: 15.5rem;
+         margin-top: 1rem;
+         height: 2rem ;
+         border-radius: 0.2rem;
+         background-color: blue;
+         color: aliceblue;
+      }
+      .email{
+         width: 15rem;
+         margin-top: 1rem;
+         height: 2rem ;
+         border-radius: 0.2rem;
+      }
+      .p{
+        margin-left: 4rem;
+        color: black;
+      }
+      .button{
+        width: 15.5rem;
+        height: 2rem;
+        border-radius: 0.2rem;
+        margin-top: 1rem;
+        background-color: green;
+        color: whitesmoke;
+      }
+    </style>
+</head>
+<body>
+  <form class="registerForm" id="registerForm">
+        <input class="email" type="text" id="email" placeholder="email или номер телефона" required>
+      <input class="password" type="password" id="password" placeholder="Пароль" required>
+  <div>
+      <button class="go"  type="submit">вход</button>
+  </div>
+    <p class="p">Забыли пароль?</p>
+    <button class="button">Создать новый аккаунт</button>
+</form>
+</body>
+</html>
+  
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  if(email.length < 3){
+    alert("Email слишком короткий");
+    return;
+  }
+  if(!email.includes("@")){
+  alert("Email должен содержать символ @");
+  return;
+}
+
+  if(password.length < 6){
+    alert("Пароль минимум 6 символов");
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  let exists = users.find(u => u.email === email);
+  if(exists){
+    alert("Пользователь уже существует!");
+    return;
+  }
+
+  users.push({
+    email: email,
+    password: password
+  });
+
+  localStorage.setItem("users", JSON.stringify(users));
+  alert("Регистрация успешна!");
+
+
+   window.location.href = "home.html";
+});
+</script>
